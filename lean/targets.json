@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-023542-2608-PositiveAdditivePmmsNonexistenceForFourAgentsAndNineGoods",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "db1ea24025c11e5c9e75486d38a2fc26891ae8323bc5de7bee4827ecc058cc6a",
+      "source": {
+        "revision": "a8449ea1dedc5788bcf916b4b4a7af1746f722e9",
+        "path": "README.md",
+        "sha256": "0030ef4bf1c2f62e9e56c1f13d67adbca4c6e0a9a29bc69de39308b76afb1a86",
+        "authors": [
+          "Haoyu Wu",
+          "Zhe Hou",
+          "Jin Song Dong"
+        ],
+        "locator": "Section 6, Discussion and Open Problems, first item of the final paragraph, printed page 7, right column",
+        "prior_credit": "Wu, Hou and Dong explicitly list the case of four agents and nine goods in the first open question of their preprint."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist strictly positive integer additive valuations for exactly four agents and nine indivisible goods under which no complete allocation satisfies pairwise maximin share (PMMS)?\n\nFor an agent $i$ with item weights $w_{ig}$, let $v_i(S)=\\sum_{g\\in S}w_{ig}$. A complete allocation $(A_0,A_1,A_2,A_3)$ assigns every good to exactly one agent and allows empty bundles. It satisfies PMMS if every ordered pair of distinct agents $i,j$ satisfies\n$$\nv_i(A_i)\\ \\ge\\ \\max_{T\\subseteq A_i\\cup A_j}\\min\\bigl(v_i(T),\\,v_i((A_i\\cup A_j)\\setminus T)\\bigr).\n$$\n\nThe first open question in the paper explicitly lists this size.\n\n> First, locate $m^\\star_{\\mathcal V_{\\mathrm{add}}^{>0}}(n)$ within $[n+3,n+6]$, resolving $(4,8)$ and $(4,9)$.",
+          "title": "Can positive integer additive valuations rule out PMMS for four agents and nine goods?",
+          "value": "The formulation records the exact number of agents and goods and makes the strict two-way cut witness explicit for every complete allocation."
+        },
+        "zh": {
+          "statement": "是否存在恰好四名代理人对恰好九件不可分物品的正整数加性估值，使每个完整分配都不满足成对最大最小份额（PMMS）？\n\n对代理人 $i$，记其物品权重为 $w_{ig}$，并令 $v_i(S)=\\sum_{g\\in S}w_{ig}$。完整分配 $(A_0,A_1,A_2,A_3)$ 把每件物品恰好分给一名代理人，允许空包。若对每个由不同代理人组成的有序对 $i,j$ 都有\n$$\nv_i(A_i)\\ \\ge\\ \\max_{T\\subseteq A_i\\cup A_j}\\min\\bigl(v_i(T),\\,v_i((A_i\\cup A_j)\\setminus T)\\bigr),\n$$\n则该分配满足 PMMS。\n\n原论文第一问明确列出这个规模。原句译为\n\n> 第一，确定 $m^\\star_{\\mathcal V_{\\mathrm{add}}^{>0}}(n)$ 在 $[n+3,n+6]$ 内的位置，并解决 $(4,8)$ 和 $(4,9)$。",
+          "title": "四人九物的正整数加性估值能否排除 PMMS 分配？",
+          "value": "形式化固定代理人和物品的确切数量，并用严格的两路切分见证表达每个完整分配为何失败。"
+        }
+      }
+    }
+  }
 }
