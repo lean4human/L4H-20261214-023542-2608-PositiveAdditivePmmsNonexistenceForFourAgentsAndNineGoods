@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimensions are fixed at four and nine.",
+      "clause": "profile-and-sizes",
+      "conclusion": "Every allocation under the single profile must fail exact PMMS.",
+      "definitions": "Fin 4 labels agents and Fin 9 labels goods.",
+      "dependencies": "Section 6 first item and the positive additive class.",
+      "hypotheses": "All entries are positive integer weights.",
+      "nonvacuity": "Both index types are inhabited and admit positive matrices.",
+      "quantifiers": "One profile is chosen before quantifying over every allocation.",
+      "scope_and_credit": "Wu, Hou and Dong pose the four-agent nine-good case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights are excluded and the empty bundle has value zero.",
+      "clause": "positive-integer-weights",
+      "conclusion": "The witnessed valuation is strictly positive additive.",
+      "definitions": "Natural weights with the strict lower bound give the positive integers.",
+      "dependencies": "At this fixed size, a strictly positive real additive counterexample yields an integer one. Choose one strict cut witness per allocation. Positivity and these finitely many strict inequalities persist under sufficiently close rational approximation. Clearing a common denominator preserves every comparison.",
+      "hypotheses": "Every weight is strictly greater than zero.",
+      "nonvacuity": "Constant weight one satisfies the domain condition.",
+      "quantifiers": "The positivity condition holds for every agent and good.",
+      "scope_and_credit": "The integer formulation preserves the fixed-size existence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty sum gives value zero to an empty bundle or cut side. If the first agent's own bundle is empty, the two cut sums both exceed its value exactly when both sides are nonempty, since each good has positive weight. A cut with two nonempty sides exists exactly when the pool contains at least two goods.",
+      "clause": "additive-value",
+      "conclusion": "The sums implement the observer's additive values.",
+      "definitions": "Each sum counts the weight of every good in the relevant finite set once.",
+      "dependencies": "The source defines additive value in the Preliminaries.",
+      "hypotheses": "Weights come from the single chosen profile.",
+      "nonvacuity": "Finite sets have well-defined sums for every row.",
+      "quantifiers": "The same agent row evaluates the own bundle and both cut sides.",
+      "scope_and_credit": "Additivity is the valuation restriction for this part of the first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Agents without preimages have empty bundles.",
+      "clause": "complete-allocation",
+      "conclusion": "The owner maps enumerate the complete labelled partitions.",
+      "definitions": "The own bundle is an owner preimage and the pool is the union of two such preimages.",
+      "dependencies": "The Preliminaries permit empty parts of complete labelled partitions.",
+      "hypotheses": "Each good has exactly one owner.",
+      "nonvacuity": "Constant owner maps and maps using all agents both exist.",
+      "quantifiers": "All total functions from the nine goods to the four agents are quantified over.",
+      "scope_and_credit": "These are the complete allocations in the first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality and zero benchmarks satisfy the PMMS comparison.",
+      "clause": "ordered-pair-pmms",
+      "conclusion": "Own value below the benchmark is equivalent to own value below an attained cut minimum.",
+      "definitions": "The benchmark is the finite maximum of the two-side minima under the first agent's valuation.",
+      "dependencies": "Definition 1 and finiteness of the pool powerset.",
+      "hypotheses": "Exact PMMS uses factor one in Definition 1.",
+      "nonvacuity": "There are distinct agents and the set of cuts contains the empty cut.",
+      "quantifiers": "Every allocation must have a distinct ordered pair and a cut witnessing failure.",
+      "scope_and_credit": "The inequalities encode exact pairwise maximin share for this case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty sides are legal and give a zero minimum, which cannot witness failure.",
+      "clause": "strict-cut-witness",
+      "conclusion": "The strict inequality to the minimum holds exactly when both values exceed own value.",
+      "definitions": "A subset and its complement form the two sides of the pool cut.",
+      "dependencies": "The two-way maximin definition in the Preliminaries.",
+      "hypotheses": "The subset condition restricts the witness to the pool.",
+      "nonvacuity": "Every pool has a legal cut. A violating cut must be established for each allocation.",
+      "quantifiers": "The subset witness may depend on the allocation and ordered pair.",
+      "scope_and_credit": "The strict cut expresses failure for the four-agent nine-good case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7612add40b8e48e411a3a3b7a1237800c743168c51a6ebf19f5687ce0783fb00",
+  "repository": "lean4human/L4H-20261214-023542-2608-PositiveAdditivePmmsNonexistenceForFourAgentsAndNineGoods",
+  "reviewer_operation": "site-review-RRJPx0F_hXfqy6NDpvPSUQKkFroUiAfnwEVTrAiXks4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 6 names both four-agent sizes. The frozen question, positivity, valuation, complete allocation, exact ordered-pair condition, and strict cut witness account for the entire Lean proposition for nine goods. The fixed-size positive real and integer existence formulations are equivalent. The English and Chinese texts agree in mathematical scope. KaTeX 0.19.1 records 22 formula occurrences in 18 checked bilingual fields with no warnings. 25F3 is the eight-good item. The AD0C prior-solution citation covers the fourth question's surplus-six branch with ten goods at four agents.",
+  "source_digest": "0030ef4bf1c2f62e9e56c1f13d67adbca4c6e0a9a29bc69de39308b76afb1a86",
+  "target_id": "proposition"
+}
