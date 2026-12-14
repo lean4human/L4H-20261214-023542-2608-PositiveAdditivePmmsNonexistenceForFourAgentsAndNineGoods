@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "db1ea24025c11e5c9e75486d38a2fc26891ae8323bc5de7bee4827ecc058cc6a",
-      "source": {
-        "revision": "a8449ea1dedc5788bcf916b4b4a7af1746f722e9",
-        "path": "README.md",
-        "sha256": "0030ef4bf1c2f62e9e56c1f13d67adbca4c6e0a9a29bc69de39308b76afb1a86",
-        "authors": [
-          "Haoyu Wu",
-          "Zhe Hou",
-          "Jin Song Dong"
-        ],
-        "locator": "Section 6, Discussion and Open Problems, first item of the final paragraph, printed page 7, right column",
-        "prior_credit": "Wu, Hou and Dong explicitly list the case of four agents and nine goods in the first open question of their preprint."
-      },
       "reading": {
         "en": {
           "statement": "Do there exist strictly positive integer additive valuations for exactly four agents and nine indivisible goods under which no complete allocation satisfies pairwise maximin share (PMMS)?\n\nFor an agent $i$ with item weights $w_{ig}$, let $v_i(S)=\\sum_{g\\in S}w_{ig}$. A complete allocation $(A_0,A_1,A_2,A_3)$ assigns every good to exactly one agent and allows empty bundles. It satisfies PMMS if every ordered pair of distinct agents $i,j$ satisfies\n$$\nv_i(A_i)\\ \\ge\\ \\max_{T\\subseteq A_i\\cup A_j}\\min\\bigl(v_i(T),\\,v_i((A_i\\cup A_j)\\setminus T)\\bigr).\n$$\n\nThe first open question in the paper explicitly lists this size.\n\n> First, locate $m^\\star_{\\mathcal V_{\\mathrm{add}}^{>0}}(n)$ within $[n+3,n+6]$, resolving $(4,8)$ and $(4,9)$.",
@@ -37,7 +23,45 @@
           "title": "四人九物的正整数加性估值能否排除 PMMS 分配？",
           "value": "形式化固定代理人和物品的确切数量，并用严格的两路切分见证表达每个完整分配为何失败。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The complete partition may contain empty bundles and all cuts with empty sides are included. An empty side has value zero and cannot strictly exceed the nonnegative own value. Equality with the benchmark satisfies fairness. The witness requires two different agents.",
+        "correspondence": {
+          "conclusion": "A single weight profile must make every complete allocation fail exact PMMS. Each allocation has a distinct ordered pair and a cut with both sides strictly above the first agent's own value.",
+          "correspondence": "An allocation satisfies Definition 1 at factor one when every ordered pair's own value is at least the benchmark. This finite maximum is attained. Its strict violation gives the finite subset and strict minimum inequality in the Lean target, and the witness implies the violation.",
+          "definitions": "Additive value sums the observer's item weights. A total owner map encodes a labelled complete partition. The two-way benchmark is the maximum, over complementary cuts of the pair's pool, of the smaller of the two values to the first agent.",
+          "hypotheses": "The profile has four agents, nine goods and strictly positive integer weights. At this fixed size, a strictly positive real additive counterexample yields an integer one. Choose one strict cut witness per allocation. Positivity and these finitely many strict inequalities persist under sufficiently close rational approximation. Clearing a common denominator preserves every comparison.",
+          "reviewer": "site-review-RRJPx0F_hXfqy6NDpvPSUQKkFroUiAfnwEVTrAiXks4",
+          "scope": "2608 selects four agents and nine goods. 25F3 selects four agents and eight goods with the same strict positive additive and exact PMMS conditions. Proposition 4 pads an eight-good counterexample to nine goods by doubling its weights and adding a unit good. Thus the nine-good existence question asks whether the threshold for four agents is at most nine. The supplied catalogue snapshot returned no hits for its four recorded queries.",
+          "source_statement": "Section 6, printed page 7, right column, opens its final paragraph with the threshold question. The frozen manuscript preserves its first item as “First, locate $m^\\star_{\\mathcal V_{\\mathrm{add}}^{>0}}(n)$ within $[n+3,n+6]$, resolving $(4,8)$ and $(4,9)$.” The Preliminaries and Definition 1 supply the valuation and exact PMMS conventions."
+        },
+        "dependencies": "The frozen declaration imports Mathlib and uses finite sums and set operations. Its mathematical source is the Preliminaries, Definition 1 and the first open question. AD0C selects the final branch of the fourth open question on printed pages 7–8. Its pinned prior-solution citation points to surplus_six_family at line 758. The theorem applies for every natural k, with k plus three agents and k plus nine goods, including four and five agents. Positive weights, injective rows and strict comparison reversals establish pairwise distinct strict rankings. The real matrix has full row rank. The attained maximum weight is less than 226 multiplied by the number of agents reduced by two, which gives a common linear bound in the number of goods. Boolean cuts exhaust complementary partitions of each pair's pool. Diagonal pairs and zero benchmarks contribute the neutral score of one. All owner maps have clipped PMMS score at most 78/79 and the displayed allocation attains 78/79. Four agents in the theorem have ten goods. The specified four-agent nine-good solution file is absent. The pinned prior-solution citation is https://github.com/the-omega-institute/trureturing/blob/c5cd6018eca6e243569927da6ae1c22f6ed2f31a/D5/S3/Combinatorics/FairDivision/PMMSSurplusSix.lean#L758.",
+        "domains": "Fin 4 indexes agents, Fin 9 indexes goods and the pointwise strict natural-number condition restricts the weights to the positive integers. The allocation quantifier covers every total owner map. The cut is a finite subset of the pool with a complementary second side.",
+        "evidence": {
+          "audit_sha256": "4bf10621067e21d1fad289ecb5426c788eab6572004fdf09bf571e61a7d3e1b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7612add40b8e48e411a3a3b7a1237800c743168c51a6ebf19f5687ce0783fb00"
+        },
+        "nonvacuity": "The positive weight domain contains the all-one matrix. Constant owner maps give complete allocations and the domain also admits owner maps that use every agent. Distinct pairs and legal pool cuts exist.",
+        "preparer": "site-publication-a8449ea1dedc5788bcf916b4b4a7af1746f722e9",
+        "reviewer": "site-review-RRJPx0F_hXfqy6NDpvPSUQKkFroUiAfnwEVTrAiXks4",
+        "source_sha256": "0030ef4bf1c2f62e9e56c1f13d67adbca4c6e0a9a29bc69de39308b76afb1a86",
+        "target_digest": "db1ea24025c11e5c9e75486d38a2fc26891ae8323bc5de7bee4827ecc058cc6a"
+      },
+      "source": {
+        "authors": [
+          "Haoyu Wu",
+          "Zhe Hou",
+          "Jin Song Dong"
+        ],
+        "locator": "Section 6, Discussion and Open Problems, first item of the final paragraph, printed page 7, right column",
+        "path": "README.md",
+        "prior_credit": "Wu, Hou and Dong explicitly list the case of four agents and nine goods in the first open question of their preprint.",
+        "revision": "a8449ea1dedc5788bcf916b4b4a7af1746f722e9",
+        "sha256": "0030ef4bf1c2f62e9e56c1f13d67adbca4c6e0a9a29bc69de39308b76afb1a86"
+      },
+      "state": "ready",
+      "target_digest": "db1ea24025c11e5c9e75486d38a2fc26891ae8323bc5de7bee4827ecc058cc6a"
     }
   }
 }
